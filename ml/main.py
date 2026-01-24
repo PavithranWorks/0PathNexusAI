@@ -2,12 +2,11 @@ from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 import json
 import os
 import uuid
-from google import genai
-from google.genai import types
+import httpx
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from face_matching_helper import *
 from resume_helper import *
-from fastapi.middleware.cors import CORSMiddleware
 import nltk
 import cv2
 import numpy as np
@@ -15,8 +14,27 @@ import numpy as np
 nltk.download("punkt")
 nltk.download("stopwords")
 
-# Initialize the new Google GenAI client
-client = genai.Client(api_key="AIzaSyALQl3IlQPXT_dD8k5kvBA9j3aXenmfDAg")
+# Ollama Configuration
+OLLAMA_API_URL = "http://localhost:11434/api/generate"
+MODEL_NAME = "llama3:8b"
+
+async def query_ollama(prompt: str):
+    async with httpx.AsyncClient() as client:
+        try:
+            response = await client.post(
+                OLLAMA_API_URL,
+                json={
+                    "model": MODEL_NAME,
+                    "prompt": prompt,
+                    "stream": False
+                },
+                timeout=30.0
+            )
+            response.raise_for_status()
+            return response.json().get("response", "")
+        except Exception as e:
+            print(f"Ollama Error: {e}")
+            return ""
 
 app = FastAPI()
 
@@ -35,40 +53,13 @@ if not os.path.exists(DATABASE_FILE):
     with open(DATABASE_FILE, 'w') as f:
         json.dump({}, f)
 
-def generate_response(text: str):
+async def generate_response(text: str):
     prompt = f'''You are a helpful mentor chatbot. Respond to the following in a supportive, educational, and engaging way and give full answer: {text}'''
-    try:
-        response = client.models.generate_content(
-            model='gemini-2.5-flash',
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                temperature=1.0,
-                top_p=0.95,
-                top_k=64,
-                max_output_tokens=4096,  # Increased from 1024
-            )
-        )
-        
-        # Check if response has text
-        if hasattr(response, 'text') and response.text:
-            return response.text
-        
-        # Check if response was blocked
-        if hasattr(response, 'prompt_feedback') and response.prompt_feedback:
-            if hasattr(response.prompt_feedback, 'block_reason'):
-                return f"Response blocked due to: {response.prompt_feedback.block_reason}"
-        
-        # Check candidates and finish reason
-        if hasattr(response, 'candidates') and response.candidates:
-            candidate = response.candidates[0]
-            if hasattr(candidate, 'finish_reason'):
-                finish_reason = candidate.finish_reason
-                return f"Response incomplete. Finish reason: {finish_reason}"
-        
-        return "I'm sorry, I don't understand. Can you please rephrase?"
-            
-    except Exception as e:
-        return f"An error occurred: {str(e)}"
+    response_text = await query_ollama(prompt)
+    
+    if response_text:
+        return response_text
+    return "I'm sorry, I couldn't generate a response. Please try again."
 
 class ChatRequest(BaseModel):
     text: str
@@ -183,7 +174,7 @@ async def chatbot(request: ChatRequest):
     """
     Endpoint for the chatbot to interact with the user. This acts as a mentor or guide.
     """
-    response_text = generate_response(request.text)
+    response_text = await generate_response(request.text)
     return {"response": response_text}
 
 
@@ -197,18 +188,10 @@ async def recommend_skills(request: SkillRecommendationRequest):
     prompt = f"List the most important skills required for the job of {job_name}. Return the skills in a comma-separated list."
     
     try:
-        response = client.models.generate_content(
-            model='gemini-2.5-flash',
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                max_output_tokens=2048,
-            )
-        )
-        
-        if hasattr(response, 'text') and response.text:
-            skills = response.text.strip().replace("\n", ", ")
+        response_text = await query_ollama(prompt)
+        if response_text:
+            skills = response_text.strip().replace("\n", ", ")
             return {"skills": skills}
-        
         return {"message": "No skills found, please rephrase your request."}
     except Exception as e:
         return {"message": f"An error occurred: {str(e)}"}
@@ -226,17 +209,9 @@ async def career_guidance(request: CareerGuidanceRequest):
     prompt = f"Given the following skills: {skills} and interests: {interests}, provide a big career roadmap to help the user develop professionally. Make sure to not use markdown formatting."
     
     try:
-        response = client.models.generate_content(
-            model='gemini-2.5-flash',
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                max_output_tokens=2048,
-            )
-        )
-        
-        if hasattr(response, 'text') and response.text:
-            roadmap = response.text.strip()
-            return {"roadmap": roadmap}
+        roadmap = await query_ollama(prompt)
+        if roadmap:
+             return {"roadmap": roadmap.strip()}
         
         return {"message": "No roadmap found, please rephrase your request."}
     except Exception as e:
