@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useRef } from "react";
-import Header from "../../components/Header";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { FaCamera, FaUpload, FaCheck, FaSpinner } from "react-icons/fa";
@@ -120,7 +119,7 @@ const AddFace = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-900">
-        <Header />
+        
         <div className="flex justify-center items-center h-64">
           <FaSpinner className="animate-spin text-4xl text-indigo-400" />
         </div>
@@ -130,7 +129,7 @@ const AddFace = () => {
 
   return (
     <>
-      <Header />
+      
       <div className="min-h-screen bg-gray-900 text-gray-100">
         <div className="container mx-auto px-4 py-8">
           <div className="max-w-md mx-auto bg-gray-800 rounded-xl shadow-lg overflow-hidden p-6 border border-gray-700">
@@ -269,3 +268,4 @@ const AddFace = () => {
 };
 
 export default AddFace;
+

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Header from "../components/Header";
 import Footer from "../components/Footer";
 import {
   AiOutlineUser,
@@ -70,7 +69,7 @@ const Home = () => {
 
   return (
     <>
-      <Header />
+      
 
       <div className="overflow-hidden bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900">
         {/* Animated Background */}

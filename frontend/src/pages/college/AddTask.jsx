@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import Header from "../../components/Header";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
@@ -82,7 +81,7 @@ const AddTask = () => {
 
   return (
     <>
-      <Header />
+      
       <div className="min-h-screen bg-gray-900 text-gray-100">
         <div className="container mx-auto px-4 py-8">
           <div className="flex justify-between items-center mb-8 mt-[60px]">
@@ -299,3 +298,4 @@ const AddTask = () => {
 };
 
 export default AddTask;
+

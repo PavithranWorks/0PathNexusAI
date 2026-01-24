@@ -1,5 +1,4 @@
 import React, { useState, useCallback, useMemo, useEffect } from "react";
-import Header from "../../components/Header";
 import { useDropzone } from "react-dropzone";
 import { FiUpload, FiFile, FiX, FiCheck, FiCopy } from "react-icons/fi";
 import { ImSpinner8 } from "react-icons/im";
@@ -292,7 +291,7 @@ const ResumeScore = () => {
 
   return (
     <>
-      <Header />
+      
       <div
         className="min-h-screen bg-cover bg-center text-gray-100"
         style={{ backgroundImage: "url('https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg')" }}
@@ -486,3 +485,4 @@ const ResumeScore = () => {
 };
 
 export default ResumeScore;
+

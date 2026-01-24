@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Header from "../../components/Header";
 import { FiSend, FiX, FiCopy } from "react-icons/fi";
 import { ImSpinner8 } from "react-icons/im";
 
@@ -397,7 +396,7 @@ const CareerGuidance = () => {
 
   return (
     <>
-      <Header />
+      
       <div
         className="min-h-screen bg-cover bg-center text-gray-100"
         style={{
@@ -609,3 +608,4 @@ const CareerGuidance = () => {
 };
 
 export default CareerGuidance;
+

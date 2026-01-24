@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Header from "../../components/Header";
 import { FiSend, FiX, FiCheck, FiAlertCircle } from "react-icons/fi";
 import { ImSpinner8 } from "react-icons/im";
 
@@ -184,7 +183,7 @@ const QuizPage = () => {
 
   return (
     <>
-      <Header />
+      
       <div
         className="min-h-screen bg-cover bg-center text-gray-100"
         style={{ backgroundImage: "url('https://images.pexels.com/photos/12707786/pexels-photo-12707786.jpeg')" }}

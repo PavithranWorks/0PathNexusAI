@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import Header from "../../components/Header";
 import axios from "axios";
 import { toast, Toaster } from "react-hot-toast";
 import { motion } from "framer-motion";
@@ -204,7 +203,7 @@ const Profile = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-900">
-        <Header />
+        
         <div className="flex justify-center items-center h-64">
           <FaSpinner className="animate-spin text-4xl text-indigo-400" />
         </div>
@@ -215,7 +214,7 @@ const Profile = () => {
   if (!studentData) {
     return (
       <div className="min-h-screen bg-gray-900">
-        <Header />
+        
         <div className="text-center py-12 text-gray-300">
           <h2 className="text-2xl font-semibold">Profile not found</h2>
         </div>
@@ -228,7 +227,7 @@ const Profile = () => {
 
   return (
     <>
-      <Header />
+      
       <div
   className="min-h-screen bg-cover bg-center text-gray-100"
   style={{ backgroundImage: "url('https://images.pexels.com/photos/12707786/pexels-photo-12707786.jpeg')" }}
@@ -611,3 +610,4 @@ const Profile = () => {
 };
 
 export default Profile;
+

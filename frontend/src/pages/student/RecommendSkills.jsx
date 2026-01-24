@@ -1,5 +1,4 @@
 import React, { useState, useRef } from "react";
-import Header from "../../components/Header";
 import { FiSearch, FiX, FiCheckCircle, FiCopy, FiExternalLink, FiSave } from "react-icons/fi";
 import { ImSpinner8 } from "react-icons/im";
 
@@ -394,7 +393,7 @@ const RecommendSkills = () => {
 
   return (
     <>
-      <Header />
+      
       {/* Use provided background image with a semi-opaque gradient overlay for readability */}
       <div
         className="min-h-screen bg-cover bg-center text-gray-100 relative"
@@ -685,3 +684,4 @@ const RecommendSkills = () => {
 };
 
 export default RecommendSkills;
+

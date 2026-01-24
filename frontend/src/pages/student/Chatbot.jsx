@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from "react";
-import Header from "../../components/Header";
 import {
   FiSend,
   FiUser,
@@ -168,7 +167,7 @@ const Chatbot = () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: "mistral",
+          model: "llama3.1:8b",
           prompt: text,
           stream: false,
         }),
@@ -238,7 +237,7 @@ const Chatbot = () => {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            model: "mistral",
+            model: "llama3.1:8b",
             prompt: `Analyze this file and summarize:\n\n${fileContent.substring(0, 2000)}`,
             stream: false,
           }),
@@ -280,7 +279,7 @@ const Chatbot = () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: "mistral",
+          model: "llama3.1:8b",
           prompt: userMessage.text,
           stream: false,
         }),
@@ -309,7 +308,7 @@ const Chatbot = () => {
 
   return (
     <>
-      <Header />
+      
 
       {/* 🔥 NEW BACKGROUND IMAGE HERE */}
       <div
@@ -483,3 +482,4 @@ const Chatbot = () => {
 };
 
 export default Chatbot;
+
