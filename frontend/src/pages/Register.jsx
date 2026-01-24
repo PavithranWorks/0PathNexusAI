@@ -92,7 +92,7 @@ const Register = () => {
       className="min-h-screen flex flex-col md:flex-row items-center justify-center bg-cover bg-center text-gray-100 relative"
       style={{
         backgroundImage:
-          "url('https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg')",
+          "url('https://img.freepik.com/free-photo/brown-watercolor-leaf-background-aesthetic-autumn-season_53876-143134.jpg')",
       }}
     >
       {/* Top-left Logo (unchanged) */}
