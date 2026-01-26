@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import Header from "../../components/Header";
 import axios from "axios";
 import { FaUserGraduate, FaQuoteLeft, FaStar, FaRegStar } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
@@ -44,7 +43,7 @@ const IndFeedBack = () => {
 
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100">
-      <Header />
+      
 
       <div className="container mx-auto px-4 py-8">
         {mentorData && (
@@ -109,3 +108,4 @@ const IndFeedBack = () => {
 };
 
 export default IndFeedBack;
+

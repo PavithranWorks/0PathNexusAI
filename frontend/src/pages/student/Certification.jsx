@@ -21,8 +21,6 @@ import {
 } from 'react-icons/fa';
 import { IoSparkles, IoScan, IoAlertCircle } from 'react-icons/io5';
 import { RiShieldCheckLine, RiGhostLine, RiSpyLine } from 'react-icons/ri';
-import Header from '../../components/Header';
-
 const CertificationSpoofer = () => {
   const [file, setFile] = useState(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -139,7 +137,7 @@ const CertificationSpoofer = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 text-white">
       {/* Animated Background */}
-      <Header/>
+      
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(20)].map((_, i) => (
           <motion.div

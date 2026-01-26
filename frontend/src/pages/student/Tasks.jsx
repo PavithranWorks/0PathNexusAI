@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import Header from "../../components/Header";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { motion } from "framer-motion";
@@ -64,7 +63,7 @@ const Tasks = () => {
 
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100">
-      <Header />
+      
 
       <div className="container mx-auto px-4 py-8">
         <div className="flex justify-between items-center mb-8">
@@ -160,3 +159,4 @@ const Tasks = () => {
 };
 
 export default Tasks;
+

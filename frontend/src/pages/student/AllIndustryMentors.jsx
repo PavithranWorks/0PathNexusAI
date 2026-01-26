@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import Header from "../../components/Header";
 import {
   FaSearch,
   FaLinkedin,
@@ -142,7 +141,7 @@ const AllIndustryMentors = () => {
 
   return (
     <>
-      <Header />
+      
       <div className="min-h-screen bg-gray-900 text-gray-100">
         <div className="container mx-auto px-4 py-8">
           {/* Search Bar */}
@@ -464,3 +463,4 @@ const AllIndustryMentors = () => {
 };
 
 export default AllIndustryMentors;
+

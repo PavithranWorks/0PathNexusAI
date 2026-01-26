@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Header from "../../components/Header";
 import { FiSend, FiX, FiCheck, FiAlertCircle } from "react-icons/fi";
 import { ImSpinner8 } from "react-icons/im";
 
@@ -29,30 +28,45 @@ const QuizPage = () => {
     setShowResults(false);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/generate_content", {
+      const prompt = `Generate a ${level} difficulty ${contentType} with 5 multiple choice questions about "${topic}" in the subject of "${subject}". 
+      
+      Return ONLY valid JSON (no markdown, no code blocks) with this exact format:
+      {
+        "title": "Quiz Title",
+        "questions": [
+          {
+            "id": "q1",
+            "question": "Question text?",
+            "answers": ["A) Answer 1", "B) Answer 2", "C) Answer 3", "D) Answer 4"]
+          }
+        ],
+        "answer_key": {
+          "q1": "A"
+        }
+      }`;
+
+      const response = await fetch("http://localhost:11434/api/generate", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          accept: "application/json",
         },
         body: JSON.stringify({
-          subject: subject.trim(),
-          topic: topic.trim(),
-          level: level,
-          content_type: contentType,
+          model: "mistral",
+          prompt: prompt,
+          stream: false,
         }),
       });
 
       if (!response.ok) {
-        throw new Error("Failed to generate quiz");
+        throw new Error("Failed to generate quiz from Ollama");
       }
 
       const data = await response.json();
       
-      // Parse the JSON response from the generated content
+      // Parse the JSON response from Ollama
       try {
-        // Extract JSON from the response text (removing markdown code blocks)
-        const jsonMatch = data.generated_content.match(/\{[\s\S]*\}/);
+        // Extract JSON from the response text (removing any markdown)
+        const jsonMatch = data.response.match(/\{[\s\S]*\}/);
         if (jsonMatch) {
           const parsedQuiz = JSON.parse(jsonMatch[0]);
           
@@ -61,14 +75,14 @@ const QuizPage = () => {
           setQuizData(transformedQuiz);
           setIsModalOpen(true);
         } else {
-          throw new Error("Invalid response format from server");
+          throw new Error("Invalid response format from Ollama");
         }
       } catch (parseError) {
         console.error("Error parsing quiz data:", parseError);
-        throw new Error("Failed to parse quiz data. Please try again.");
+        throw new Error("Failed to parse quiz data. Make sure Ollama is running with 'ollama serve'");
       }
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Error generating quiz. Make sure Ollama is running at http://localhost:11434");
     } finally {
       setIsLoading(false);
     }
@@ -169,7 +183,7 @@ const QuizPage = () => {
 
   return (
     <>
-      <Header />
+      
       <div
         className="min-h-screen bg-cover bg-center text-gray-100"
         style={{ backgroundImage: "url('https://images.pexels.com/photos/12707786/pexels-photo-12707786.jpeg')" }}

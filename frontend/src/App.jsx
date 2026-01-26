@@ -21,11 +21,18 @@ import CollegeFeedBack from "./pages/college/CollegeFeedBack";
 import IndFeedBack from "./pages/industry/IndFeedback";
 import Quiz from "./pages/student/Quiz";
 import Certification from "./pages/student/Certification";
+import CareerSimulator from "./pages/student/CareerSimulator";
+import WellnessDashboard from "./pages/student/WellnessDashboard";
+import AISkillsAssessment from "./pages/student/AISkillsAssessment";
+import RoadmapNavigator from "./pages/student/RoadmapNavigator";
+import StudentChatroom from "./pages/student/StudentChatroom";
+import Sidebar from "./components/Sidebar";
 
 const App = () => {
   return (
     <>
       <BrowserRouter>
+        <Sidebar />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
@@ -48,6 +55,11 @@ const App = () => {
           <Route path="/indFeedback" element={<IndFeedBack />} />
           <Route path="/Quiz" element={<Quiz/>} />
           <Route path="/certification" element={<Certification/>} />
+          <Route path="/career-simulator" element={<CareerSimulator/>} />
+          <Route path="/wellness" element={<WellnessDashboard/>} />
+          <Route path="/ai-assessment" element={<AISkillsAssessment/>} />
+          <Route path="/roadmap" element={<RoadmapNavigator/>} />
+          <Route path="/chatroom" element={<StudentChatroom/>} />
         </Routes>
       </BrowserRouter>
     </>
